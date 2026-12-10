@@ -1,0 +1,12 @@
+{
+  "name": "codex-image-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server for OpenAI-compatible image generation in Codex CLI",
+  "type": "module",
+  "bin": {
+    "codex-image-mcp": "./server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
