@@ -14,11 +14,14 @@
 
 ## 一键接入 Codex CLI
 
-### macOS / Linux（国内直连，推荐）
+### Windows（PowerShell 一行安装，无需 `codex` 在 PATH 中）
+```powershell
+irm https://qw.mewinyou.asia/codex-image-mcp/install.ps1 | iex
+```
+
+### macOS / Linux（国内直连一键安装）
 ```bash
-mkdir -p ~/.codex/mcp/codex-image-mcp && \
-curl -fsSL https://qw.mewinyou.asia/codex-image-mcp/server.mjs -o ~/.codex/mcp/codex-image-mcp/server.mjs && \
-codex mcp add image_gen -- node ~/.codex/mcp/codex-image-mcp/server.mjs
+curl -fsSL https://qw.mewinyou.asia/codex-image-mcp/install.sh | bash
 ```
 
 ### macOS / Linux（GitHub Raw 备用）
@@ -26,19 +29,6 @@ codex mcp add image_gen -- node ~/.codex/mcp/codex-image-mcp/server.mjs
 mkdir -p ~/.codex/mcp/codex-image-mcp && \
 curl -fsSL https://raw.githubusercontent.com/CarminBack/codex-image-mcp/main/server.mjs -o ~/.codex/mcp/codex-image-mcp/server.mjs && \
 codex mcp add image_gen -- node ~/.codex/mcp/codex-image-mcp/server.mjs
-```
-
-### Windows（PowerShell，无需 `codex` 命令在 PATH 中）
-```powershell
-$d = "$env:USERPROFILE\.codex\mcp\codex-image-mcp"
-New-Item -ItemType Directory -Force $d | Out-Null
-Invoke-WebRequest -UseBasicParsing -Uri "https://qw.mewinyou.asia/codex-image-mcp/server.mjs" -OutFile "$d\server.mjs"
-$cfg = "$env:USERPROFILE\.codex\config.toml"
-$p = ("$d\server.mjs" -replace '\\','/')
-if (!(Test-Path $cfg) -or !(Select-String -Path $cfg -Pattern '^\[mcp_servers\.image_gen\]' -Quiet)) {
-  Add-Content -Path $cfg -Encoding UTF8 -Value "`r`n[mcp_servers.image_gen]`r`ncommand = `"node`"`r`nargs = [`"$p`"]"
-}
-Write-Host "OK: $d\server.mjs"
 ```
 
 安装完成后重启 Codex，直接对话说「画一张……」即可自动调用 `image_gen` 生成并展示图片。
